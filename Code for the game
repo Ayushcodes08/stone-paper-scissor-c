@@ -1,0 +1,65 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main()
+{
+    srand(time(0));
+
+    int player, computer;
+    char *ch[] = {"Stone", "Scissor", "Paper"};
+    int playerscore = 0;
+    int computerscore  = 0;
+    int tiescore = 0;
+
+    while (1)
+    {
+        computer = rand() % 3;
+
+        printf("\nInput 0 for Stone\n");
+        printf("Input 1 for Scissor\n");
+        printf("Input 2 for Paper\n");
+        printf("Input -1 to Quit\n");
+        printf("Choose: ");
+
+        scanf("%d", &player);
+
+        if (player == -1)
+        {
+            printf("Game Over!\n");
+            break;
+        }
+
+        if (player < 0 || player > 2)
+        {
+            printf("Invalid input!\n");
+            continue;
+        }
+
+        printf("Player chose: %s\n", ch[player]);
+        printf("Computer chose: %s\n", ch[computer]);
+
+        if (player == computer)
+        {
+            printf("It's a Tie!\n");
+            tiescore++;
+        }
+        else if ((player == 0 && computer == 1) ||
+                 (player == 1 && computer == 2) ||
+                 (player == 2 && computer == 0))
+        {
+            printf("Player Won!\n");
+            playerscore++;
+        }
+        else
+        {
+            printf("Computer Won!\n");
+            computerscore++;
+        }
+    }
+     printf("\nFinal scoorecard\n");
+     printf("Player score:%d\n", playerscore);
+     printf("Computer score:%d\n", computerscore);
+     printf("Tie:%d\n", tiescore);
+    return 0;
+}
